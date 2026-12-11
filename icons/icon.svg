@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="School Manager">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <path d="M256 118 96 196l160 78 160-78-160-78Z" fill="#fff" opacity=".95"/>
+  <path d="M128 232v78c0 44 58 78 128 78s128-34 128-78v-78l-128 62-128-62Z" fill="#fff" opacity=".75"/>
+  <circle cx="392" cy="222" r="14" fill="#fbbf24"/>
+  <path d="M256 302v58" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".9"/>
+</svg>

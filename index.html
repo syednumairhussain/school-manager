@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>School Manager</title>
+  <meta name="description" content="Offline school manager: students, attendance and fees. Works on phone and desktop." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="./icons/icon.svg" alt="" width="36" height="36" />
+      <div class="brand-text">
+        <h1 id="schoolName">School Manager</h1>
+        <p id="todayLabel" class="muted"></p>
+      </div>
+    </div>
+    <button id="installBtn" class="btn btn-ghost hidden" type="button">Install</button>
+  </header>
+
+  <main class="app">
+    <!-- HOME -->
+    <section class="view active" id="view-home">
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Students</span><strong id="statStudents">0</strong></div>
+        <div class="stat"><span class="stat-label">Present today</span><strong id="statPresent">0</strong></div>
+        <div class="stat"><span class="stat-label">Attendance</span><strong id="statPercent">–</strong></div>
+        <div class="stat"><span class="stat-label">Fees this month</span><strong id="statFees">Rs 0</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Quick actions</h2></div>
+        <div class="quick">
+          <button class="quick-btn" data-action="go" data-view="attendance"><span aria-hidden="true">📋</span>Take attendance</button>
+          <button class="quick-btn" data-action="student-new"><span aria-hidden="true">👤</span>Add student</button>
+          <button class="quick-btn" data-action="fee-new"><span aria-hidden="true">💳</span>Collect fee</button>
+          <button class="quick-btn" data-action="go" data-view="settings"><span aria-hidden="true">⚙️</span>Settings</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Today at a glance</h2><button class="link" data-action="go" data-view="attendance">Open</button></div>
+        <div id="homeAttendance" class="empty">No attendance marked yet today.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Recent fee payments</h2><button class="link" data-action="go" data-view="fees">All</button></div>
+        <div id="homeFees" class="list"></div>
+      </div>
+    </section>
+
+    <!-- STUDENTS -->
+    <section class="view" id="view-students">
+      <div class="toolbar">
+        <input id="studentSearch" type="search" placeholder="Search name, roll, phone…" />
+        <select id="classFilter" aria-label="Filter by class"></select>
+        <button class="btn btn-primary" data-action="student-new" type="button">+ Add</button>
+      </div>
+      <div id="studentList" class="list"></div>
+      <p id="studentEmpty" class="empty">No students yet. Tap “+ Add”.</p>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section class="view" id="view-attendance">
+      <div class="toolbar">
+        <input id="attDate" type="date" aria-label="Attendance date" />
+        <select id="attClass" aria-label="Class"></select>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Mark attendance</h2>
+          <div class="chips">
+            <span class="chip ok" id="attP">0 P</span>
+            <span class="chip bad" id="attA">0 A</span>
+            <span class="chip warn" id="attL">0 L</span>
+          </div>
+        </div>
+        <div id="attList" class="list"></div>
+        <p id="attEmpty" class="empty">Add students first.</p>
+        <div class="row-actions">
+          <button class="btn" data-action="att-all" data-value="P" type="button">All present</button>
+          <button class="btn" data-action="att-all" data-value="A" type="button">All absent</button>
+          <button class="btn" data-action="att-clear" type="button">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEES -->
+    <section class="view" id="view-fees">
+      <div class="toolbar">
+        <select id="feeStudent" aria-label="Filter by student"></select>
+        <button class="btn btn-primary" data-action="fee-new" type="button">+ Payment</button>
+      </div>
+      <div id="feeList" class="list"></div>
+      <p id="feeEmpty" class="empty">No fee records yet.</p>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="card">
+        <div class="card-head"><h2>School</h2></div>
+        <label class="field"><span>School name</span><input id="schoolNameInput" type="text" /></label>
+        <label class="field"><span>Classes (comma separated)</span><input id="classesInput" type="text" /></label>
+        <button class="btn btn-primary" data-action="save-settings" type="button">Save</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Backup</h2></div>
+        <p class="muted">Data is stored on this device only. Export a copy before clearing browser data or changing phones.</p>
+        <div class="row-actions">
+          <button class="btn" data-action="export" type="button">⬇ Export backup</button>
+          <label class="btn" style="cursor:pointer">⬆ Import<input id="importFile" type="file" accept="application/json,.json" hidden /></label>
+          <button class="btn btn-danger" data-action="reset" type="button">Delete all data</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>About</h2></div>
+        <p class="muted">School Manager is a small offline app for students, attendance and fees. It works in the browser and can be installed on your phone’s home screen. Nothing is uploaded anywhere.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-action="go" data-view="home"><span aria-hidden="true">🏠</span>Home</button>
+    <button class="tab" data-action="go" data-view="students"><span aria-hidden="true">👥</span>Students</button>
+    <button class="tab" data-action="go" data-view="attendance"><span aria-hidden="true">📋</span>Attendance</button>
+    <button class="tab" data-action="go" data-view="fees"><span aria-hidden="true">💳</span>Fees</button>
+    <button class="tab" data-action="go" data-view="settings"><span aria-hidden="true">⚙️</span>Settings</button>
+  </nav>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="card-head"><h2 id="modalTitle"></h2><button class="icon-btn" data-action="modal-close" type="button" aria-label="Close">✕</button></div>
+      <form id="modalForm"></form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -4,6 +4,11 @@ A small, offline-friendly school app: **students, attendance and fees**.
 Built with plain HTML/CSS/JS — no build step, no server, no accounts, and
 **nothing is uploaded anywhere**.
 
+## Live app
+
+- Web app: **https://syednumairhussain.github.io/school-manager/**
+- Android APK: **https://syednumairhussain.github.io/school-manager/SchoolManager.apk**
+
 ## Features
 
 - 👥 Students — name, class, roll no, phone, monthly fee
